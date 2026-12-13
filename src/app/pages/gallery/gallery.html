@@ -1,0 +1,145 @@
+
+<div class="gallery-page">
+
+  <header class="gallery-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-name">TennisRus</span>
+        <span class="brand-tagline">Our Tennis Community</span>
+      </div>
+
+      <a routerLink="/admin/login" class="admin-link">
+        Administrator
+      </a>
+    </div>
+  </header>
+
+  <main class="gallery-content">
+
+    <section class="gallery-intro">
+      <span class="eyebrow">TENNISRUS COMMUNITY</span>
+      <h1>Moments on and off the court.</h1>
+      <p>Capturing our tennis moments, matches, and friendships.</p>
+    </section>
+
+    @if (loading) {
+      <div class="status-message">Loading photos...</div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-message">
+        <p>{{ errorMessage }}</p>
+        <button (click)="loadPhotos()">Try Again</button>
+      </div>
+    }
+
+    @if (!loading && !errorMessage && photos.length === 0) {
+      <div class="empty-gallery">
+        <h2>Your next tennis memory starts here.</h2>
+        <p>No photos have been published yet.</p>
+      </div>
+    }
+
+    @if (!loading && !errorMessage && photos.length > 0) {
+      <section class="gallery-section">
+
+        <div class="gallery-section-heading">
+          <h2>Photo Gallery</h2>
+          <span>{{ photos.length }} photos</span>
+        </div>
+
+        <div class="photo-grid">
+          @for (photo of photos; track photo.id; let i = $index) {
+            <article
+              class="photo-card"
+              (click)="openLightbox(i)"
+              (keydown.enter)="openLightbox(i)"
+              tabindex="0"
+              role="button"
+              [attr.aria-label]="'View ' + photo.title"
+            >
+              <div class="photo-image">
+                <img
+                  [src]="photo.image_url"
+                  [alt]="photo.title"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="photo-info">
+                <h3>{{ photo.title }}</h3>
+
+                @if (photo.description) {
+                  <p>{{ photo.description }}</p>
+                }
+              </div>
+            </article>
+          }
+        </div>
+
+      </section>
+    }
+
+  </main>
+
+  <footer class="gallery-footer">
+    <p>© 2026 TennisRus. All rights reserved.</p>
+    <p>Built for the love of tennis.</p>
+  </footer>
+
+  @if (selectedPhotoIndex !== null) {
+    <div
+      class="lightbox-overlay"
+      (click)="closeLightbox()"
+    >
+
+      <button
+        class="lightbox-close"
+        aria-label="Close image"
+        (click)="closeLightbox(); $event.stopPropagation()"
+      >
+        &times;
+      </button>
+
+      <button
+        class="lightbox-nav lightbox-prev"
+        aria-label="Previous photo"
+        (click)="previousPhoto(); $event.stopPropagation()"
+      >
+        &#10094;
+      </button>
+
+      <div
+        class="lightbox-content"
+        (click)="$event.stopPropagation()"
+      >
+        <img
+          [src]="photos[selectedPhotoIndex].image_url"
+          [alt]="photos[selectedPhotoIndex].title"
+        />
+
+        <div class="lightbox-caption">
+          <h3>{{ photos[selectedPhotoIndex].title }}</h3>
+
+          @if (photos[selectedPhotoIndex].description) {
+            <p>{{ photos[selectedPhotoIndex].description }}</p>
+          }
+
+          <span>
+            {{ selectedPhotoIndex + 1 }} / {{ photos.length }}
+          </span>
+        </div>
+      </div>
+
+      <button
+        class="lightbox-nav lightbox-next"
+        aria-label="Next photo"
+        (click)="nextPhoto(); $event.stopPropagation()"
+      >
+        &#10095;
+      </button>
+
+    </div>
+  }
+
+</div>

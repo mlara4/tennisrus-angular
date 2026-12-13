@@ -1,0 +1,79 @@
+
+<section class="contact-section">
+  <div class="contact-container">
+
+    <div class="contact-heading">
+      <span class="eyebrow">GET IN TOUCH</span>
+      <h1>Contact TennisRus</h1>
+      <p>
+        Have a question, suggestion, or want to connect with fellow tennis
+        enthusiasts? Send us a message!
+      </p>
+    </div>
+
+    <form (ngSubmit)="submitForm()" #contactForm="ngForm">
+
+      <div class="form-group">
+        <label for="name">Your Name</label>
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          placeholder="Enter your name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="Enter your email"
+          required
+          email
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input
+          id="subject"
+          type="text"
+          name="subject"
+          [(ngModel)]="subject"
+          placeholder="What is this about?"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          name="message"
+          [(ngModel)]="message"
+          placeholder="Write your message here..."
+          rows="6"
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" [disabled]="isSubmitting || contactForm.invalid">
+        {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+      </button>
+
+      @if (successMessage) {
+        <p class="success-message">{{ successMessage }}</p>
+      }
+
+      @if (errorMessage) {
+        <p class="error-message">{{ errorMessage }}</p>
+      }
+
+    </form>
+  </div>
+</section>

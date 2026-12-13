@@ -1,0 +1,12 @@
+
+{
+  "buildCommand": "ng build --configuration production",
+  "outputDirectory": "dist/tennisrus-angular/browser",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

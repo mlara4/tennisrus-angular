@@ -1,0 +1,430 @@
+
+.gallery-page {
+  min-height: 100vh;
+  background: #f7f9f7;
+  font-family: Arial, sans-serif;
+  color: #17251d;
+}
+
+/* Header */
+.gallery-header {
+  background: #126b3a;
+  color: white;
+  padding: 22px 30px;
+}
+
+.header-inner {
+  max-width: 1300px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.brand-name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand-tagline {
+  font-size: 13px;
+  color: #d5eadc;
+}
+
+.admin-link {
+  color: white;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.6);
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 14px;
+  transition: background .2s ease;
+}
+
+.admin-link:hover {
+  background: rgba(255,255,255,.15);
+}
+
+/* Main content */
+.gallery-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 55px 25px 70px;
+}
+
+.gallery-intro {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.eyebrow {
+  color: #16834a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.gallery-intro h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 15px 0;
+  letter-spacing: -1.5px;
+}
+
+.gallery-intro p {
+  color: #68756d;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Gallery heading */
+.gallery-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.gallery-section-heading h2 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.gallery-section-heading span {
+  color: #68756d;
+  font-size: 14px;
+}
+
+/* Photo grid */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 280px), 1fr)
+  );
+  gap: 25px;
+}
+
+.photo-card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, .06);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+}
+
+.photo-image {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #e5eee8;
+}
+
+.photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.photo-card:hover img {
+  transform: scale(1.04);
+}
+
+.photo-info {
+  padding: 18px 20px 20px;
+}
+
+.photo-info h3 {
+  margin: 0 0 9px;
+  color: #126b3a;
+  font-size: 18px;
+}
+
+.photo-info p {
+  margin: 0;
+  color: #68756d;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Loading, error and empty states */
+.status-message,
+.empty-gallery {
+  text-align: center;
+  padding: 40px 20px;
+  color: #68756d;
+}
+
+.empty-gallery h2 {
+  color: #126b3a;
+}
+
+.error-message {
+  color: #b91c1c;
+  text-align: center;
+}
+
+.error-message button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #126b3a;
+  color: white;
+  cursor: pointer;
+}
+
+/* Footer */
+.gallery-footer {
+  background: #edf2ed;
+  text-align: center;
+  padding: 25px;
+  color: #68756d;
+  font-size: 13px;
+}
+
+.gallery-footer p {
+  margin: 5px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gallery-header {
+    padding: 18px 20px;
+  }
+
+  .brand-name {
+    font-size: 25px;
+  }
+
+  .admin-link {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  .gallery-content {
+    padding: 40px 16px 50px;
+  }
+
+  .gallery-intro {
+    margin-bottom: 38px;
+  }
+
+  .gallery-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Lightbox overlay */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 80px;
+}
+
+.lightbox-content {
+  max-width: 1100px;
+  max-height: 90vh;
+  text-align: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+  margin: auto;
+}
+
+.lightbox-caption {
+  color: white;
+  padding: 12px;
+}
+
+.lightbox-caption h3 {
+  margin: 5px 0;
+}
+
+.lightbox-caption p {
+  color: #ccc;
+}
+
+.lightbox-caption span {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  background: transparent;
+  border: none;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.lightbox-prev {
+  left: 20px;
+}
+
+.lightbox-next {
+  right: 20px;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.photo-card {
+  cursor: pointer;
+}
+
+.photo-card:focus-visible {
+  outline: 3px solid #16834a;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .lightbox-overlay {
+    padding: 50px 15px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
+
+  .lightbox-close {
+    right: 15px;
+  }
+}
+
+
+/* Mobile and tablet optimization */
+
+@media (max-width: 768px) {
+  .gallery-content {
+    padding: 35px 18px 45px;
+  }
+
+  .gallery-intro h1 {
+    font-size: 34px;
+    line-height: 1.2;
+  }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .photo-image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-info {
+    padding: 13px;
+  }
+
+  .photo-info h3 {
+    font-size: 16px;
+  }
+
+  .lightbox-overlay {
+    padding: 55px 12px 20px;
+  }
+
+  .lightbox-content {
+    width: 100%;
+  }
+
+  .lightbox-content img {
+    max-height: 65vh;
+  }
+
+  .lightbox-nav {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand-name {
+    font-size: 23px;
+  }
+
+  .brand-tagline {
+    font-size: 11px;
+  }
+
+  .admin-link {
+    white-space: nowrap;
+  }
+
+  .gallery-intro h1 {
+    font-size: 29px;
+  }
+
+  .gallery-intro p {
+    font-size: 14px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-nav {
+    width: 36px;
+    height: 36px;
+  }
+}

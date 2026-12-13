@@ -1,0 +1,181 @@
+
+<div class="dashboard-container">
+
+  <header class="dashboard-header">
+    <div>
+      <h1>TennisRus</h1>
+      <p>Administrator Dashboard</p>
+    </div>
+
+    <button class="logout-button" (click)="logout()">
+      Sign Out
+    </button>
+  </header>
+
+  <main class="dashboard-content">
+
+    <!-- Photo Upload Section -->
+    <section class="upload-card">
+      <h2>Upload Tennis Photos</h2>
+      <p>Add new photos to the TennisRus gallery.</p>
+
+      <form (ngSubmit)="uploadPhoto()">
+
+        <div class="form-group">
+          <label for="title">Photo Title</label>
+          <input
+            id="title"
+            type="text"
+            name="title"
+            [(ngModel)]="title"
+            placeholder="Weekend Tennis Match"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="description"
+            placeholder="Enter photo description..."
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Select Photo</label>
+          <input
+            id="photo"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            (change)="onFileSelected($event)"
+          />
+          <small>JPEG, PNG, or WebP. Maximum 5 MB.</small>
+        </div>
+
+        @if (previewUrl) {
+          <div class="preview-container">
+            <h3>Image Preview</h3>
+            <img [src]="previewUrl" alt="Selected tennis photo" />
+          </div>
+        }
+
+        @if (message) {
+          <div class="success-message">{{ message }}</div>
+        }
+
+        @if (errorMessage) {
+          <div class="error-message">{{ errorMessage }}</div>
+        }
+
+        <button
+          type="submit"
+          [disabled]="uploading || !selectedFile || !title.trim()"
+        >
+          {{ uploading ? 'Uploading...' : 'Upload Photo' }}
+        </button>
+
+      </form>
+    </section>
+
+    <!-- Photo Management Section -->
+    <section class="management-card">
+
+      <div class="management-heading">
+        <div>
+          <h2>Manage Photos</h2>
+          <p>Publish, hide, or delete your uploaded photos.</p>
+        </div>
+
+        <button
+          class="refresh-button"
+          (click)="loadPhotos()"
+          [disabled]="loadingPhotos"
+        >
+          {{ loadingPhotos ? 'Refreshing...' : 'Refresh Photos' }}
+        </button>
+      </div>
+
+      @if (loadingPhotos) {
+        <p class="status-message">Loading photos...</p>
+      }
+
+      @if (!loadingPhotos && photos.length === 0) {
+        <p class="status-message">
+          No uploaded photos found.
+        </p>
+      }
+
+      @if (!loadingPhotos && photos.length > 0) {
+
+        <div class="admin-photo-grid">
+
+          @for (photo of photos; track photo.id) {
+
+            <article class="admin-photo-card">
+
+              <img
+                [src]="photo.image_url"
+                [alt]="photo.title"
+              />
+
+              <div class="admin-photo-info">
+
+                <h3>{{ photo.title }}</h3>
+
+                <p>{{ photo.description }}</p>
+
+                <span
+                  class="publication-status"
+                  [class.published]="photo.is_published"
+                  [class.unpublished]="!photo.is_published"
+                >
+                  {{ photo.is_published ? 'Published' : 'Unpublished' }}
+                </span>
+
+                <div class="photo-actions">
+
+                  <button
+                    class="publish-button"
+                    (click)="togglePublication(photo)"
+                    [disabled]="updatingPhotoId === photo.id || deletingPhotoId === photo.id"
+                  >
+                    {{
+                      updatingPhotoId === photo.id
+                        ? 'Updating...'
+                        : photo.is_published
+                          ? 'Unpublish'
+                          : 'Publish'
+                    }}
+                  </button>
+
+                  <button
+                    class="delete-button"
+                    (click)="deletePhoto(photo)"
+                    [disabled]="deletingPhotoId === photo.id || updatingPhotoId === photo.id"
+                  >
+                    {{
+                      deletingPhotoId === photo.id
+                        ? 'Deleting...'
+                        : 'Delete'
+                    }}
+                  </button>
+
+                </div>
+
+              </div>
+
+            </article>
+
+          }
+
+        </div>
+      }
+
+    </section>
+
+  </main>
+
+</div>
